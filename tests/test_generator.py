@@ -1,9 +1,9 @@
-"""Tests for dicomtools.pentest.generator."""
+"""Tests for dicomrecon.pentest.generator."""
 import pytest
 from pydicom.dataset import Dataset
 from pydicom.uid import generate_uid
 
-from dicomtools.pentest.generator import make_instance, generate_dataset, make_worklist
+from dicomrecon.pentest.generator import make_instance, generate_dataset, make_worklist
 
 
 # ── make_instance ─────────────────────────────────────────────────────────────
@@ -74,7 +74,7 @@ def test_make_instance_known_modalities():
 
 
 def test_make_instance_unknown_modality_uses_secondary_capture():
-    from dicomtools.pentest.generator import _SC_SOP
+    from dicomrecon.pentest.generator import _SC_SOP
     args = {**MINIMAL_ARGS, "modality": "XX", "study_uid": generate_uid(), "series_uid": generate_uid()}
     ds = make_instance(**args)
     assert str(ds.SOPClassUID) == _SC_SOP

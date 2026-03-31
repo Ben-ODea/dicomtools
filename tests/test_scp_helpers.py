@@ -16,7 +16,7 @@ import pytest
 from pydicom.dataset import Dataset, FileMetaDataset
 from pydicom.uid import ExplicitVRLittleEndian, generate_uid
 
-from dicomtools.scp.server import DicomSCP, _attr, _matches, _project
+from dicomrecon.scp.server import DicomSCP, _attr, _matches, _project
 
 
 # ── helpers ────────────────────────────────────────────────────────────────────
@@ -183,7 +183,7 @@ def test_project_missing_field_returns_empty_string():
 
 def test_dicomscp_defaults():
     scp = DicomSCP()
-    assert scp.ae_title == "DICOMTOOLS"
+    assert scp.ae_title == "DICOMRECON"
     assert scp.host == "0.0.0.0"
     assert scp.port == 11112
 

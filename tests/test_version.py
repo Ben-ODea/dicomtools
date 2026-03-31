@@ -1,7 +1,7 @@
-"""Tests for dicomtools.version."""
+"""Tests for dicomrecon.version."""
 import re
-from dicomtools.version import VERSION, BANNER, AUTHOR
-from dicomtools import __version__
+from dicomrecon.version import VERSION, BANNER, AUTHOR
+from dicomrecon import __version__
 
 
 def test_version_is_string():

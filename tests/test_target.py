@@ -1,6 +1,6 @@
-"""Tests for dicomtools.target — parse_target() and DicomTarget."""
+"""Tests for dicomrecon.target — parse_target() and DicomTarget."""
 import pytest
-from dicomtools.target import (
+from dicomrecon.target import (
     parse_target,
     DicomTarget,
     DEFAULT_PORT,

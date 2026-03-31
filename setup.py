@@ -1,20 +1,19 @@
 from pathlib import Path
 from setuptools import setup, find_packages
 
-# Long description from README if present; PyPI renders it as the project page.
 _HERE = Path(__file__).parent
 _README = _HERE / "README.md"
 long_description = _README.read_text(encoding="utf-8") if _README.exists() else ""
 
 setup(
-    name="dicomtools",
+    name="dicomrecon",
     version="0.1.0",
-    description="DICOM testing toolkit — SCU clients, SCP server, and security assessment utilities",
+    description="DICOM recon toolkit — SCU clients, SCP server, and security assessment utilities",
     long_description=long_description,
     long_description_content_type="text/markdown",
     author="Ben-ODea",
     author_email="ben@benodea.com",
-    url="https://github.com/Ben-ODea/dicomtools",
+    url="https://github.com/Ben-ODea/dicomrecon",
     license="Apache-2.0",
     packages=find_packages(exclude=["tests*"]),
     python_requires=">=3.12",
@@ -26,7 +25,7 @@ setup(
     ],
     entry_points={
         "console_scripts": [
-            "dicomtools = dicomtools.__main__:main",
+            "dicomrecon = dicomrecon.__main__:main",
         ],
     },
     classifiers=[
@@ -42,5 +41,5 @@ setup(
         "Topic :: Security",
         "Topic :: System :: Networking",
     ],
-    keywords="dicom pacs medical imaging security pentest scu scp pynetdicom",
+    keywords="dicom pacs medical imaging security pentest recon scu scp pynetdicom",
 )

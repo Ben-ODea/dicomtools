@@ -1,4 +1,4 @@
-# dicomtools
+# dicomrecon
 
 A Python toolkit for interacting with and testing DICOM services. Provides SCU clients
 (C-ECHO, C-STORE, C-FIND, C-MOVE, C-GET), a configurable multi-service SCP server, and
@@ -12,10 +12,18 @@ a suite of security and compliance testing utilities built on
 ## Installation
 
 ```bash
-pip install dicomtools
+pip install dicomrecon
 ```
 
-Python 3.12+ is required. **Python 3.13 may introduce compatibility issues in the pynetdicom library.**
+Python 3.12+ is required.
+
+> **Compatibility note (2026-03-31):** Python 3.13 is supported for
+> pure-Python usage (data generation, fuzzing, SCP/SCU configuration).
+> However, pynetdicom ≥ 2.1.0 has known issues with the networking layer
+> under Python 3.13 that can cause hangs or unexpected association failures
+> during live DICOM operations (C-ECHO, C-STORE, C-FIND, etc.).
+> **Python 3.12 is recommended for all network-dependent workflows** until
+> pynetdicom publishes a 3.13-verified release.
 
 ---
 
@@ -23,19 +31,19 @@ Python 3.12+ is required. **Python 3.13 may introduce compatibility issues in th
 
 ```bash
 # Verify connectivity
-dicomtools ping PACS01@192.168.1.10:11112
+dicomrecon ping PACS01@192.168.1.10:11112
 
 # Query for all studies
-dicomtools find 192.168.1.10:11112
+dicomrecon find 192.168.1.10:11112
 
 # Send a DICOM file
-dicomtools store 192.168.1.10:11112 scan.dcm
+dicomrecon store 192.168.1.10:11112 scan.dcm
 
 # Run a local SCP server
-dicomtools scp --port 11112 --store-dir ./received
+dicomrecon scp --port 11112 --store-dir ./received
 
 # Discover DICOM services on a subnet
-dicomtools discover 192.168.1.0/24
+dicomrecon discover 192.168.1.0/24
 ```
 
 All commands support `--help` for full option listings.
@@ -87,10 +95,10 @@ Port defaults to `104`. Called AE title defaults to `ANY-SCP`.
 ## Python API
 
 ```python
-from dicomtools.target import parse_target
-from dicomtools.scu.echo import c_echo
-from dicomtools.scu.find import c_find
-from dicomtools.scp.server import DicomSCP
+from dicomrecon.target import parse_target
+from dicomrecon.scu.echo import c_echo
+from dicomrecon.scu.find import c_find
+from dicomrecon.scp.server import DicomSCP
 
 target = parse_target("PACS01@192.168.1.10:11112", calling_aet="MYTOOL")
 
@@ -112,8 +120,8 @@ scp.start()  # blocks; Ctrl-C to stop
 ### Synthetic data & fuzzing
 
 ```python
-from dicomtools.pentest.generator import generate_dataset, make_worklist
-from dicomtools.pentest.fuzzer import generate_fuzz_cases
+from dicomrecon.pentest.generator import generate_dataset, make_worklist
+from dicomrecon.pentest.fuzzer import generate_fuzz_cases
 
 # 10 patients × 2 studies × 2 series × 3 instances
 instances = generate_dataset(n_patients=10, modalities=["US", "CT"])
@@ -132,8 +140,8 @@ for case in cases:
 ## Development
 
 ```bash
-git clone https://github.com/Ben-ODea/dicomtools.git
-cd dicomtools
+git clone https://github.com/Ben-ODea/dicomrecon.git
+cd dicomrecon
 python -m venv .venv && source .venv/bin/activate
 pip install -e .
 pytest tests/

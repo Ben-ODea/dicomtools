@@ -1,8 +1,8 @@
-"""Tests for dicomtools.pentest.fuzzer."""
+"""Tests for dicomrecon.pentest.fuzzer."""
 import pytest
 from pydicom.dataset import Dataset
 
-from dicomtools.pentest.fuzzer import generate_fuzz_cases, fuzz_case_count
+from dicomrecon.pentest.fuzzer import generate_fuzz_cases, fuzz_case_count
 
 
 # ── generate_fuzz_cases ───────────────────────────────────────────────────────

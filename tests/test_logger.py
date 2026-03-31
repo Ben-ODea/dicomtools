@@ -1,7 +1,7 @@
-"""Tests for dicomtools.logger."""
+"""Tests for dicomrecon.logger."""
 import logging
-import dicomtools.logger as logger_mod
-from dicomtools.logger import init, LOG, SUCCESS
+import dicomrecon.logger as logger_mod
+from dicomrecon.logger import init, LOG, SUCCESS
 
 
 # ── custom level ──────────────────────────────────────────────────────────────
@@ -30,7 +30,7 @@ def test_log_is_logger():
 
 
 def test_log_name():
-    assert LOG.name == "dicomtools"
+    assert LOG.name == "dicomrecon"
 
 
 # ── init ──────────────────────────────────────────────────────────────────────

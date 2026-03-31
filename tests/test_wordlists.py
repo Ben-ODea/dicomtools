@@ -1,5 +1,5 @@
-"""Tests for dicomtools.pentest.wordlists."""
-from dicomtools.pentest.wordlists import (
+"""Tests for dicomrecon.pentest.wordlists."""
+from dicomrecon.pentest.wordlists import (
     VENDOR_AETS,
     FUZZ_LONG,
     FUZZ_SQLI,
